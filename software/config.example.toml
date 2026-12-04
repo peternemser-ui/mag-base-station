@@ -1,0 +1,56 @@
+# magstation configuration.
+# Copy to config.toml and edit.  Anything you leave out falls back to the
+# defaults in magstation/config.py.
+
+[site]
+id = "MAG1"                       # short code, used in filenames
+name = "Portable magnetometer base station"
+operator = ""
+declination_deg = 0.0             # local magnetic declination, for reference only
+
+[i2c]
+bus = 1                           # /dev/i2c-1 on a Raspberry Pi 40-pin header
+rm3100_address = 0x20             # set by the SA0/SA1 jumpers on the remote board
+temp_local_address = 0x18         # MCP9808 on the HAT
+temp_remote_address = 0x19        # MCP9808 on the remote sensor board
+cycle_count = 400                 # 400 -> 150 LSB/uT, <10 nT resolution
+                                  # (50/100/200/300/400/800 are the calibrated ones)
+
+[sampling]
+rate_hz = 1.0                     # 1 Hz, on UTC second boundaries
+average_seconds = 60              # also emit a 1-minute average, the PSWS product
+
+# Sensor axes -> geomagnetic HEZ.  The PSWS install manual gives H = -Z, E = Y,
+# Z = X for the standard remote board orientation inside its housing.
+# Verify in the field: point the housing mark north, then rotate for maximum H
+# and near-zero E.  If H and E come out swapped or inverted, fix them here.
+h_from = "-z"                     # H: geomagnetic north
+e_from = "+y"                     # E: geomagnetic east
+z_from = "+x"                     # Z: down
+
+[gps]
+# source = "gpsd"    recommended once the BE-280 arrives and gpsd is installed
+# source = "nmea"    read /dev/ttyUSB0 directly (needs pyserial)
+# source = "static"  no receiver: use the fixed lat/lon below
+source = "static"
+gpsd_host = "127.0.0.1"
+gpsd_port = 2947
+serial_port = "/dev/ttyUSB0"      # the FT232RL adapter
+baud = 38400                      # BE-280 default
+lat = 0.0                         # <-- put your site coordinates here while
+lon = 0.0                         #     you wait for the GPS module
+alt_m = 0.0
+freeze_position = true            # a fixed station: average the fix instead of
+                                  # letting the marker wander with each sample
+
+[storage]
+data_dir = "data"
+write_csv = true
+sqlite_file = "data/magstation.sqlite"
+retain_raw_days = 400             # 1 Hz rows pruned after this; minutes kept forever
+
+[web]
+host = "0.0.0.0"                  # 127.0.0.1 to keep the dashboard local-only
+port = 8080
+tiles_dir = "web/static/tiles"
+default_zoom = 15

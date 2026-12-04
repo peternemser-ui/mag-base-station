@@ -1,0 +1,122 @@
+/* magstation dashboard - laid out for an 800x480 DSI panel, readable outdoors */
+
+:root{
+  --bg:#0d1117; --panel:#161b22; --line:#273040;
+  --ink:#e6edf3; --dim:#8b949e;
+  --h:#f0b429; --e:#4cc9f0; --z:#9d7cff; --f:#58d68d;
+  --ok:#2ea043; --warn:#d29922; --bad:#da3633;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:800px;height:480px;overflow:hidden}
+body{
+  background:var(--bg); color:var(--ink);
+  font:14px/1.2 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  -webkit-user-select:none; user-select:none; touch-action:manipulation;
+}
+
+/* ------------------------------------------------------------- header -- */
+header{
+  height:54px; display:flex; align-items:center; gap:12px;
+  padding:0 10px; background:var(--panel); border-bottom:1px solid var(--line);
+}
+.ident{display:flex; flex-direction:column; min-width:150px}
+.site{font-size:19px; font-weight:700; letter-spacing:.06em}
+.sitename{font-size:10px; color:var(--dim); white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis; max-width:150px}
+.clock{flex:1; text-align:center; display:flex; align-items:baseline;
+  justify-content:center; gap:6px}
+#utc{font-size:32px; font-weight:700; letter-spacing:.04em;
+  font-variant-numeric:tabular-nums}
+.utclabel{font-size:11px; color:var(--dim)}
+.chips{display:flex; gap:6px}
+.chip{
+  font-size:10px; text-transform:uppercase; letter-spacing:.08em;
+  padding:4px 7px; border-radius:11px; border:1px solid var(--line);
+  color:var(--dim); background:#0b0f14; white-space:nowrap;
+}
+.chip.ok{color:#8ff0a4; border-color:var(--ok)}
+.chip.warn{color:#f3d28c; border-color:var(--warn)}
+.chip.bad{color:#ffb3ad; border-color:var(--bad)}
+
+/* --------------------------------------------------------------- body -- */
+main{display:flex; height:400px}
+.left{width:480px; padding:6px; display:flex; flex-direction:column; gap:6px}
+.right{width:320px; padding:6px 6px 6px 0; display:flex;
+  flex-direction:column; gap:6px}
+
+.readouts{display:grid; grid-template-columns:1fr 1fr; gap:6px; height:154px}
+.ro{
+  background:var(--panel); border:1px solid var(--line); border-radius:7px;
+  padding:6px 9px; display:flex; flex-direction:column; justify-content:center;
+  border-left-width:4px;
+}
+.ro.h{border-left-color:var(--h)} .ro.e{border-left-color:var(--e)}
+.ro.z{border-left-color:var(--z)} .ro.f{border-left-color:var(--f)}
+.lbl{font-size:11px; color:var(--dim); letter-spacing:.1em}
+.lbl em{font-style:normal; opacity:.65; text-transform:uppercase; font-size:9px}
+.val{font-size:27px; font-weight:700; font-variant-numeric:tabular-nums;
+  line-height:1.15}
+.val .u{font-size:12px; font-weight:400; color:var(--dim); margin-left:4px}
+.dev{font-size:11px; color:var(--dim); font-variant-numeric:tabular-nums}
+
+.chartwrap{
+  flex:1; background:var(--panel); border:1px solid var(--line);
+  border-radius:7px; padding:5px 6px; display:flex; flex-direction:column;
+}
+.charthead{display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:2px}
+.charthead .title{font-size:10px; color:var(--dim); letter-spacing:.05em}
+.ranges{display:flex; gap:3px}
+.ranges button{
+  font:inherit; font-size:11px; color:var(--dim); background:#0b0f14;
+  border:1px solid var(--line); border-radius:5px; padding:4px 8px;
+}
+.ranges button.on{color:var(--ink); border-color:#4a5568; background:#1f2733}
+#chart{flex:1; width:100%; display:block}
+.legend{display:flex; gap:10px; align-items:center; font-size:10px;
+  color:var(--dim); padding-top:2px}
+.k{padding-left:12px; position:relative}
+.k:before{content:""; position:absolute; left:0; top:4px; width:9px; height:2px}
+.k.h:before{background:var(--h)} .k.e:before{background:var(--e)}
+.k.z:before{background:var(--z)}
+.legend .span{margin-left:auto}
+
+/* ---------------------------------------------------------------- map -- */
+#map{
+  flex:1; min-height:250px; border:1px solid var(--line); border-radius:7px;
+  background:#1e2228; overflow:hidden;
+}
+.leaflet-container{background:#1e2228; font-family:inherit}
+.leaflet-control-attribution{font-size:8px; background:rgba(0,0,0,.45);
+  color:#8b949e}
+.leaflet-control-attribution a{color:#8b949e}
+.leaflet-bar a{background:#161b22; color:#e6edf3; border-bottom-color:#273040}
+.leaflet-bar a:hover{background:#1f2733}
+.sitemark{
+  width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%;
+  background:#58d68d; border:2px solid #0d1117;
+  box-shadow:0 0 0 2px rgba(88,214,141,.45);
+}
+
+.gpsbox{
+  background:var(--panel); border:1px solid var(--line); border-radius:7px;
+  padding:5px 8px; display:grid; grid-template-columns:1fr 1fr;
+  gap:1px 10px; font-size:11px;
+}
+.gpsbox .row{display:flex; justify-content:space-between; gap:6px}
+.gpsbox .row span{color:var(--dim)}
+.gpsbox .row b{font-weight:600; font-variant-numeric:tabular-nums}
+.gpsbox .row:nth-child(5){grid-column:1 / -1}
+
+/* ------------------------------------------------------------- footer -- */
+footer{
+  height:26px; display:flex; align-items:center; justify-content:space-between;
+  padding:0 10px; background:var(--panel); border-top:1px solid var(--line);
+  font-size:10px; color:var(--dim);
+}
+
+.tilehint{
+  background:rgba(13,17,23,.82); border:1px solid var(--line); border-radius:5px;
+  color:var(--dim); font-size:9px; padding:3px 6px; margin:4px;
+}

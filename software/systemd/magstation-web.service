@@ -1,0 +1,16 @@
+[Unit]
+Description=magstation dashboard
+After=network.target magstation-logger.service
+Wants=magstation-logger.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/magstation
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/magstation/venv/bin/python web/app.py -c /home/pi/magstation/config.toml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+[Unit]
+Description=magstation RM3100 magnetometer logger
+Documentation=https://hamsci.org/mag_install
+After=network.target gpsd.service
+Wants=gpsd.service
+
+[Service]
+Type=simple
+User=pi
+Group=i2c
+WorkingDirectory=/home/pi/magstation
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/magstation/venv/bin/python -m magstation.logger -c /home/pi/magstation/config.toml
+Restart=always
+RestartSec=5
+# the logger must survive a dashboard crash, a full disk is the real risk
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

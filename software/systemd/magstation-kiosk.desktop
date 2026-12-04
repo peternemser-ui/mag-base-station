@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=magstation kiosk
+Comment=Full-screen dashboard on the 5 inch DSI panel
+Exec=/home/pi/magstation/systemd/kiosk.sh
+X-GNOME-Autostart-enabled=true

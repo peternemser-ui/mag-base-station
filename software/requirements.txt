@@ -1,0 +1,4 @@
+# magstation runtime dependencies (Python 3.11+, Raspberry Pi OS Bookworm)
+smbus2>=0.4.3        # I2C access for the RM3100 and MCP9808
+Flask>=3.0           # dashboard
+pyserial>=3.5        # only needed for gps.source = "nmea"

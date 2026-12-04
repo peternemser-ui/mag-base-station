@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Station runtime state - never commit your own data or site config
+config.toml
+data/
+software/data/
+
+# Downloaded third-party assets and map tiles (fetched by tools/)
+software/web/static/vendor/
+software/web/static/tiles/
+
+# Generated geometry. Re-render after filling in docs/04-measurements.md:
+#   cd enclosures && openscad -o stl/<name>.stl -D 'PART="<part>"' <file>.scad
+enclosures/stl/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

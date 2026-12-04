@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>{{ site.id }} magnetometer</title>
+<link rel="stylesheet" href="/static/vendor/leaflet.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-zoom="{{ default_zoom }}" data-has-tiles="{{ 'yes' if has_tiles else 'no' }}">
+
+<header>
+  <div class="ident">
+    <span class="site">{{ site.id }}</span>
+    <span class="sitename">{{ site.name }}</span>
+  </div>
+  <div class="clock">
+    <span id="utc">--:--:--</span>
+    <span class="utclabel">UTC</span>
+  </div>
+  <div class="chips">
+    <span class="chip" id="chip-link">link</span>
+    <span class="chip" id="chip-gps">gps</span>
+    <span class="chip" id="chip-sim" hidden>sim</span>
+  </div>
+</header>
+
+<main>
+  <section class="left">
+    <div class="readouts">
+      <div class="ro h">
+        <div class="lbl">H <em>north</em></div>
+        <div class="val" id="v-h">--</div>
+        <div class="dev" id="d-h">&nbsp;</div>
+      </div>
+      <div class="ro e">
+        <div class="lbl">E <em>east</em></div>
+        <div class="val" id="v-e">--</div>
+        <div class="dev" id="d-e">&nbsp;</div>
+      </div>
+      <div class="ro z">
+        <div class="lbl">Z <em>down</em></div>
+        <div class="val" id="v-z">--</div>
+        <div class="dev" id="d-z">&nbsp;</div>
+      </div>
+      <div class="ro f">
+        <div class="lbl">F <em>total</em></div>
+        <div class="val" id="v-f">--</div>
+        <div class="dev" id="d-f">&nbsp;</div>
+      </div>
+    </div>
+
+    <div class="chartwrap">
+      <div class="charthead">
+        <span class="title">deviation from window mean, nT</span>
+        <span class="ranges">
+          <button data-min="15" class="on">15m</button>
+          <button data-min="60">1h</button>
+          <button data-min="360">6h</button>
+          <button data-min="1440">24h</button>
+        </span>
+      </div>
+      <svg id="chart" viewBox="0 0 470 196" preserveAspectRatio="none"></svg>
+      <div class="legend">
+        <span class="k h">H</span><span class="k e">E</span><span class="k z">Z</span>
+        <span class="span" id="chartspan"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div id="map"></div>
+    <div class="gpsbox">
+      <div class="row"><span>lat</span><b id="g-lat">--</b></div>
+      <div class="row"><span>lon</span><b id="g-lon">--</b></div>
+      <div class="row"><span>alt</span><b id="g-alt">--</b></div>
+      <div class="row"><span>fix</span><b id="g-fix">--</b></div>
+      <div class="row"><span>temp</span><b id="g-temp">--</b></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-left">starting&hellip;</span>
+  <span id="foot-right"></span>
+</footer>
+
+<script src="/static/vendor/leaflet.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

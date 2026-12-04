@@ -1,0 +1,4 @@
+# These run on the Pi. CRLF would break the shebang and the unit parser.
+* text=auto eol=lf
+*.png binary
+*.stl binary
