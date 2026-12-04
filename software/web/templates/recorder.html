@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0d1117">
+<title>{{ site.id }} recorder</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="recorder">
+
+<header>
+  <div class="ident">
+    <span class="site">{{ site.id }}</span>
+    <span class="sitename">chart recorder &middot; 60 min</span>
+  </div>
+  <div class="clock">
+    <span id="utc">--:--:--</span>
+    <span class="utclabel">UTC</span>
+  </div>
+  <nav class="views">
+    <a href="/">map</a><a href="/recorder" class="on">rec</a>
+  </nav>
+  <div class="chips">
+    <span class="chip" id="chip-link">link</span>
+    <span class="chip" id="chip-sim" hidden>sim</span>
+  </div>
+</header>
+
+<main class="recmain">
+  <canvas id="rec"></canvas>
+</main>
+
+<footer class="recfoot">
+  <div class="picker">
+    <button data-k="h" class="on">H</button>
+    <button data-k="e">E</button>
+    <button data-k="z">Z</button>
+    <button data-k="f">F</button>
+  </div>
+  <div class="stats">
+    <span><b id="s-range">--</b> span</span>
+    <span><b id="s-min">--</b> min</span>
+    <span><b id="s-max">--</b> max</span>
+    <span><b id="s-rate">--</b> nT/min</span>
+  </div>
+  <span id="s-note"></span>
+</footer>
+
+<script src="/static/recorder.js"></script>
+</body>
+</html>

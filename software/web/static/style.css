@@ -120,3 +120,34 @@ footer{
   background:rgba(13,17,23,.82); border:1px solid var(--line); border-radius:5px;
   color:var(--dim); font-size:9px; padding:3px 6px; margin:4px;
 }
+
+/* ==================================================== chart recorder view */
+.views{display:flex; gap:0; border:1px solid var(--line); border-radius:6px;
+  overflow:hidden}
+.views a{
+  font-size:10px; text-transform:uppercase; letter-spacing:.09em;
+  padding:5px 9px; color:var(--dim); background:#0b0f14; text-decoration:none;
+}
+.views a.on{color:var(--ink); background:#1f2733}
+
+body.recorder main.recmain{display:block; height:392px; padding:0}
+#rec{width:800px; height:392px; display:block; touch-action:manipulation}
+
+footer.recfoot{
+  height:34px; display:flex; align-items:center; gap:14px; padding:0 8px;
+  background:var(--panel); border-top:1px solid var(--line);
+  font-size:10px; color:var(--dim);
+}
+.picker{display:flex; gap:4px}
+.picker button{
+  font:inherit; font-size:13px; font-weight:700; width:42px; height:26px;
+  color:var(--dim); background:#0b0f14; border:1px solid var(--line);
+  border-radius:5px;
+}
+.picker button[data-k="h"].on{color:var(--h); border-color:var(--h)}
+.picker button[data-k="e"].on{color:var(--e); border-color:var(--e)}
+.picker button[data-k="z"].on{color:var(--z); border-color:var(--z)}
+.picker button[data-k="f"].on{color:var(--f); border-color:var(--f)}
+.stats{display:flex; gap:14px}
+.stats b{color:var(--ink); font-weight:600; font-variant-numeric:tabular-nums}
+#s-note{margin-left:auto; white-space:nowrap}

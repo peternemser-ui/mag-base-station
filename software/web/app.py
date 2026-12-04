@@ -71,6 +71,12 @@ def index():
     )
 
 
+@app.route("/recorder")
+def recorder():
+    """Chart-recorder view: a scrolling hour with a sliding tape scale."""
+    return render_template("recorder.html", site=CFG["site"])
+
+
 @app.route("/api/status")
 def api_status():
     path = Path(CFG["storage"]["data_dir"]) / "status.json"

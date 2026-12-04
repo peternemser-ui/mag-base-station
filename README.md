@@ -26,11 +26,29 @@ kit](https://tangerinesdr.com/magnetometer.html).
 | Path | What it is |
 |---|---|
 | `software/magstation/` | Drivers (RM3100, MCP9808), GPS client, storage, the logger daemon |
-| `software/web/` | The 800×480 touchscreen dashboard: readout, strip chart, offline map |
+| `software/web/` | Two 800×480 touchscreen views: the dashboard (`/`) and the chart recorder (`/recorder`) |
 | `software/tools/` | `selftest.py`, `i2c_scan.py`, offline map-tile and Leaflet fetchers |
 | `software/systemd/` | Units to run the logger and dashboard at boot, plus the kiosk launcher |
 | `enclosures/` | Parametric OpenSCAD housings, rendered STLs, preview images |
 | `docs/` | Wiring, Pi setup, deployment, and the measurement worksheet |
+
+### The two screens
+
+Tap **MAP** / **REC** in the header to switch.
+
+**`/` — dashboard.** Live H/E/Z/F in nanotesla, a selectable 15 min / 1 h /
+6 h / 24 h strip chart plotted as deviation from the window mean, your
+position on an offline map, GPS fix quality, both temperatures, and the
+system-clock-to-GPS offset.
+
+**`/recorder` — chart recorder.** One component at a time across a rolling
+60 minutes, drawn the way a paper chart recorder works: new data enters at the
+right under a fixed pointer, and the graduated tape scale slides behind it
+rather than the pointer moving. The scale auto-ranges to the hour's actual
+variation — typically a few nT on a quiet day — so a 20 nT disturbance on a
+20,000 nT field is plainly visible instead of being a flat line. Tap H/E/Z/F
+to switch component; tap the trace to freeze it for reading, tap again to
+resume. The footer carries span, min, max, and the ten-minute slope in nT/min.
 
 Everything in `software/` runs today without any hardware — `--simulate` gives
 you a synthetic mid-latitude field so you can build and tune the whole stack
